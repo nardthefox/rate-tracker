@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T04:58:57-06:00",
+  "generated_at": "2026-12-02T06:27:51-06:00",
   "timezone": "America/Chicago",
   "disclaimer": "National averages for information only. Not a rate quote, offer, or commitment to lend. Your rate depends on credit, down payment, property, and lender. Todd Renard is a real estate agent, not a mortgage lender or loan originator.",
   "brokerage": "Harbor Realty & Management Group",
@@ -12,7 +12,7 @@
       "prior_value": 7.28,
       "prior_as_of": "2026-11-19",
       "change": -0.07,
-      "retrieved_at": "2026-12-01T04:58:18-06:00",
+      "retrieved_at": "2026-12-02T06:27:36-06:00",
       "source_name": "Freddie Mac Primary Mortgage Market Survey®",
       "source_url": "https://www.freddiemac.com/pmms",
       "data_url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
@@ -21,10 +21,6 @@
       "frequency": "weekly",
       "unit": "percent",
       "history": [
-        {
-          "date": "2025-11-26",
-          "value": 6.23
-        },
         {
           "date": "2025-12-04",
           "value": 6.19
@@ -234,7 +230,7 @@
           "value": 7.21
         }
       ],
-      "age_days": 6,
+      "age_days": 7,
       "stale": false,
       "stale_threshold_days": 10,
       "freshness": "current"
@@ -247,7 +243,7 @@
       "prior_value": 6.66,
       "prior_as_of": "2026-11-19",
       "change": -0.12,
-      "retrieved_at": "2026-12-01T04:58:18-06:00",
+      "retrieved_at": "2026-12-02T06:27:36-06:00",
       "source_name": "Freddie Mac Primary Mortgage Market Survey®",
       "source_url": "https://www.freddiemac.com/pmms",
       "data_url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
@@ -256,10 +252,6 @@
       "frequency": "weekly",
       "unit": "percent",
       "history": [
-        {
-          "date": "2025-11-26",
-          "value": 5.51
-        },
         {
           "date": "2025-12-04",
           "value": 5.44
@@ -469,7 +461,7 @@
           "value": 6.54
         }
       ],
-      "age_days": 6,
+      "age_days": 7,
       "stale": false,
       "stale_threshold_days": 10,
       "freshness": "current"
@@ -482,12 +474,12 @@
       "prior_value": 3.88,
       "prior_as_of": "2026-11-25",
       "change": 0.0,
-      "retrieved_at": "2026-12-01T04:58:18-06:00",
+      "retrieved_at": "2026-12-02T06:27:41-06:00",
       "source_name": "Board of Governors of the Federal Reserve System, H.15",
       "source_url": "https://www.federalreserve.gov/releases/h15/",
       "data_url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=646250c87b1afd04cc6774796fc0cec8&lastobs=280&filetype=csv&label=include&layout=seriescolumn&type=package",
       "license_note": "Board of Governors public domain. Cite the Board. No Federal Reserve seal or affiliation.",
-      "status": "ok",
+      "status": "delayed",
       "frequency": "daily",
       "unit": "percent",
       "history": [
@@ -1500,10 +1492,11 @@
           "value": 3.88
         }
       ],
-      "age_days": 4,
+      "age_days": 5,
       "stale": false,
       "stale_threshold_days": 5,
-      "freshness": "current"
+      "freshness": "current",
+      "error": "GET failed for https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=646250c87b1afd04cc6774796fc0cec8&lastobs=280&filetype=csv&label=include&layout=seriescolumn&type=package: empty response from https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=646250c87b1afd04cc6774796fc0cec8&lastobs=280&filetype=csv&label=include&layout=seriescolumn&type=package"
     },
     "treasury10y": {
       "series_id": "treasury10y",
@@ -1513,12 +1506,12 @@
       "prior_value": 4.94,
       "prior_as_of": "2026-11-27",
       "change": -0.01,
-      "retrieved_at": "2026-12-01T04:58:56-06:00",
+      "retrieved_at": "2026-12-02T06:27:51-06:00",
       "source_name": "U.S. Department of the Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "data_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve",
       "license_note": "U.S. government work, public domain. Cite the U.S. Department of the Treasury.",
-      "status": "ok",
+      "status": "delayed",
       "frequency": "daily",
       "unit": "percent",
       "history": [
@@ -2531,10 +2524,11 @@
           "value": 4.93
         }
       ],
-      "age_days": 1,
+      "age_days": 2,
       "stale": false,
       "stale_threshold_days": 5,
-      "freshness": "current"
+      "freshness": "current",
+      "error": "Treasury CSV had no 10-year values. 2025: GET failed for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?_format=csv&type=daily_treasury_yield_curve: HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?_format=csv&type=daily_treasury_yield_curve; 2026: GET failed for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve: HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve"
     },
     "fomc_target": {
       "series_id": "fomc_target",
@@ -2546,7 +2540,7 @@
       "prior_value": null,
       "prior_as_of": null,
       "change": null,
-      "retrieved_at": "2026-12-01T04:58:57-06:00",
+      "retrieved_at": "2026-12-02T06:27:51-06:00",
       "source_name": "Board of Governors of the Federal Reserve System, FOMC statement",
       "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
       "data_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
@@ -2556,7 +2550,7 @@
       "unit": "percent_range",
       "history": [],
       "statement_quote": "target range for the federal funds rate at 3-3/4 to 4 percent",
-      "age_days": 34,
+      "age_days": 35,
       "stale": false,
       "stale_threshold_days": 60,
       "freshness": "current"
