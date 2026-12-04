@@ -5,13 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rates at a glance — public market averages</title>
 <style>
+/* v2 draft: self-hosted SIL OFL 1.1 Gelasio and Roboto. See fonts/SOURCES.md and fonts/OFL-*.txt. No Google Fonts request. */
+@font-face{font-family:Gelasio;src:url(fonts/gelasio-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Gelasio;src:url(fonts/gelasio-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Roboto;src:url(fonts/roboto-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Roboto;src:url(fonts/roboto-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Roboto;src:url(fonts/roboto-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Roboto;src:url(fonts/roboto-700.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
   :root {
-    --bg: #f7f8fa;
+    /* Item 21 draft palette: cream page, white cards, charcoal ink, fine-print secondary text, taupe rules, rust links */
+    --bg: #F7F1E8;
     --card: #fff;
-    --ink: #1a1d23;
-    --muted: #5c6570;
-    --line: #e2e6eb;
-    --accent: #1f4b7a;
+    --ink: #2D2D2D;
+    --muted: #4A453F;
+    --line: #CBC4BE;
+    --accent: #A0522D;
+    --font-display: Gelasio, Georgia, "Times New Roman", serif;
+    --font-body: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
     --down: #0b6e4f;
     --up: #9b2c2c;
     --warn: #8a6d1d;
@@ -20,7 +30,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font: 15px/1.45 var(--font-body);
     color: var(--ink);
     background: var(--bg);
   }
@@ -30,7 +40,9 @@
     padding: 12px;
   }
   header h1 {
-    font-size: 1.15rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.6rem;
     margin: 0 0 4px;
     font-weight: 650;
   }
@@ -97,10 +109,10 @@
   .disclaimer {
     margin-top: 12px;
     padding: 10px 12px;
-    background: #eef3f8;
+    background: #F3E6DC;
     border-radius: 8px;
     font-size: 0.82rem;
-    color: #243447;
+    color: #4A453F;
   }
   .chart-wrap {
     margin-top: 12px;
@@ -110,7 +122,8 @@
     padding: 10px 12px 6px;
   }
   .chart-wrap h2 {
-    font-size: 0.85rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
     margin: 0 0 6px;
     color: var(--muted);
     font-weight: 600;
@@ -120,10 +133,9 @@
     display: flex; flex-wrap: wrap; gap: 10px;
     font-size: 0.72rem; color: var(--muted); margin: 4px 0 2px;
   }
-  .legend span::before {
-    content: ""; display: inline-block; width: 10px; height: 3px;
-    margin-right: 4px; vertical-align: middle; background: currentColor;
-  }
+  /* Legend keys are inline SVG swatches that repeat each line's color, dash and markers, so the key matches the chart in grayscale too. */
+  .legend svg.sw { display: inline-block; width: 30px; height: 10px; margin-right: 5px; vertical-align: middle; }
+  .legend span { color: #4A453F; }
   footer {
     margin-top: 12px;
     padding-top: 8px;
@@ -150,10 +162,10 @@
     <div class="chart-wrap">
       <h2>About the past year</h2>
       <div class="legend">
-        <span style="color:#1f4b7a">30-yr PMMS</span>
-        <span style="color:#5b8c5a">15-yr PMMS</span>
-        <span style="color:#b85c38">10-yr Treasury</span>
-        <span style="color:#6b5b95">EFFR</span>
+        <span><svg class="sw" viewBox="0 0 30 10" aria-hidden="true" focusable="false"><line x1="0" y1="5" x2="30" y2="5" stroke="#A0522D" stroke-width="2.5"/></svg>30-yr PMMS</span>
+        <span><svg class="sw" viewBox="0 0 30 10" aria-hidden="true" focusable="false"><line x1="0" y1="5" x2="30" y2="5" stroke="#2D2D2D" stroke-width="2.5"/></svg>15-yr PMMS</span>
+        <span><svg class="sw" viewBox="0 0 30 10" aria-hidden="true" focusable="false"><line x1="0" y1="5" x2="30" y2="5" stroke="#4A453F" stroke-width="4.4"/><line x1="0" y1="5" x2="30" y2="5" stroke="#CBC4BE" stroke-width="2.4"/><circle cx="15" cy="5" r="3" fill="#CBC4BE" stroke="#4A453F" stroke-width="1.3"/></svg>10-yr Treasury</span>
+        <span><svg class="sw" viewBox="0 0 30 10" aria-hidden="true" focusable="false"><line x1="0" y1="5" x2="30" y2="5" stroke="#4A453F" stroke-width="2.5" stroke-dasharray="6 4"/></svg>EFFR</span>
       </div>
       <canvas id="chart" width="680" height="160" role="img" aria-label="One-year line chart of PMMS, EFFR, and 10-year Treasury"></canvas>
     </div>
@@ -333,17 +345,23 @@
       });
       return out;
     }
+    /* Item 21 draft series styles (site palette). Drawn back to front: taupe first, rust last.
+       - 10-yr Treasury: taupe #CBC4BE core (3px) inside a fine-print #4A453F casing (5.5px), plus round markers.
+         Taupe alone is 1.54:1 on cream, so the casing and markers carry the contrast (9.48:1 on white).
+       - EFFR: fine-print #4A453F dashed.
+       - 15-yr PMMS: charcoal #2D2D2D solid.
+       - 30-yr PMMS: rust #A0522D solid. */
     var tracks = [
-      { color: "#1f4b7a", hist: observations(series.pmms30 && series.pmms30.history) },
-      { color: "#5b8c5a", hist: observations(series.pmms15 && series.pmms15.history) },
-      { color: "#b85c38", hist: observations(series.treasury10y && series.treasury10y.history) },
-      { color: "#6b5b95", hist: observations(series.effr && series.effr.history) }
+      { key: "treasury", color: "#CBC4BE", casing: "#4A453F", markers: 6, hist: observations(series.treasury10y && series.treasury10y.history) },
+      { key: "effr", color: "#4A453F", dash: [6, 4], hist: observations(series.effr && series.effr.history) },
+      { key: "pmms15", color: "#2D2D2D", hist: observations(series.pmms15 && series.pmms15.history) },
+      { key: "pmms30", color: "#A0522D", hist: observations(series.pmms30 && series.pmms30.history) }
     ];
     var all = [];
     tracks.forEach(function (t) { all = all.concat(t.hist); });
     if (!all.length) {
-      ctx.fillStyle = "#5c6570";
-      ctx.font = "12px system-ui, sans-serif";
+      ctx.fillStyle = "#4A453F";
+      ctx.font = '12px Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif';
       ctx.fillText("Chart data unavailable", 12, 24);
       return;
     }
@@ -360,32 +378,61 @@
     var left = 36, right = 8, top = 8, bottom = 18;
     function x(t) { return left + (t - minT) / (maxT - minT || 1) * (w - left - right); }
     function y(v) { return top + (maxV - v) / (maxV - minV || 1) * (h - top - bottom); }
-    ctx.strokeStyle = "#e2e6eb";
+    ctx.strokeStyle = "#CBC4BE";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(left, top); ctx.lineTo(left, h - bottom); ctx.lineTo(w - right, h - bottom);
     ctx.stroke();
-    ctx.fillStyle = "#8a93a0";
-    ctx.font = "10px system-ui, sans-serif";
+    ctx.fillStyle = "#4A453F";
+    ctx.font = '10px Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif';
     ctx.fillText(minV.toFixed(1) + "%", 2, h - bottom);
     ctx.fillText(maxV.toFixed(1) + "%", 2, top + 8);
-    tracks.forEach(function (t) {
-      if (!t.hist.length) return;
-      ctx.strokeStyle = t.color;
-      ctx.fillStyle = t.color;
-      ctx.lineWidth = 1.5;
-      if (t.hist.length === 1) {
-        ctx.beginPath();
-        ctx.arc(x(t.hist[0].t), y(t.hist[0].value), 2.5, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
+    function trace(t) {
       ctx.beginPath();
       t.hist.forEach(function (p, i) {
         var px = x(p.t), py = y(p.value);
         if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       });
+    }
+    tracks.forEach(function (t) {
+      if (!t.hist.length) return;
+      ctx.setLineDash([]);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      if (t.hist.length === 1) {
+        ctx.beginPath();
+        ctx.arc(x(t.hist[0].t), y(t.hist[0].value), 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = t.color;
+        ctx.fill();
+        return;
+      }
+      if (t.casing) {
+        ctx.strokeStyle = t.casing;
+        ctx.lineWidth = 4.4;
+        trace(t);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = t.color;
+      ctx.lineWidth = t.casing ? 2.4 : 2;
+      if (t.dash) ctx.setLineDash(t.dash);
+      trace(t);
       ctx.stroke();
+      ctx.setLineDash([]);
+      if (t.markers) {
+        var n = t.hist.length;
+        var count = Math.min(t.markers, n);
+        for (var k = 0; k < count; k++) {
+          var idx = count === 1 ? 0 : Math.round(k * (n - 1) / (count - 1));
+          var mx = x(t.hist[idx].t), my = y(t.hist[idx].value);
+          ctx.beginPath();
+          ctx.arc(mx, my, 3, 0, Math.PI * 2);
+          ctx.fillStyle = t.color;
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = t.casing || t.color;
+          ctx.stroke();
+        }
+      }
     });
   }
 
