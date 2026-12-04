@@ -1,28 +1,20 @@
 {
   "series_id": "treasury10y",
   "label": "10-year Treasury par yield",
-  "value": 4.93,
-  "as_of": "2026-11-30",
-  "prior_value": 4.94,
-  "prior_as_of": "2026-11-27",
-  "change": -0.01,
-  "retrieved_at": "2026-12-03T15:37:04-06:00",
+  "value": 5.08,
+  "as_of": "2026-12-03",
+  "prior_value": 5.07,
+  "prior_as_of": "2026-12-02",
+  "change": 0.01,
+  "retrieved_at": "2026-12-04T05:06:05-06:00",
   "source_name": "U.S. Department of the Treasury",
   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
   "data_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve",
   "license_note": "U.S. government work, public domain. Cite the U.S. Department of the Treasury.",
-  "status": "delayed",
+  "status": "ok",
   "frequency": "daily",
   "unit": "percent",
   "history": [
-    {
-      "date": "2025-11-26",
-      "value": 4.0
-    },
-    {
-      "date": "2025-11-28",
-      "value": 4.02
-    },
     {
       "date": "2025-12-01",
       "value": 4.09
@@ -1022,11 +1014,22 @@
     {
       "date": "2026-11-30",
       "value": 4.93
+    },
+    {
+      "date": "2026-12-01",
+      "value": 5.06
+    },
+    {
+      "date": "2026-12-02",
+      "value": 5.07
+    },
+    {
+      "date": "2026-12-03",
+      "value": 5.08
     }
   ],
-  "age_days": 3,
+  "age_days": 1,
   "stale": false,
   "stale_threshold_days": 5,
-  "freshness": "current",
-  "error": "Treasury CSV had no 10-year values. 2025: GET failed for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?_format=csv&type=daily_treasury_yield_curve: HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?_format=csv&type=daily_treasury_yield_curve; 2026: GET failed for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve: HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve"
+  "freshness": "current"
 }
