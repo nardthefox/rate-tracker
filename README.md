@@ -33,7 +33,7 @@ Open `http://127.0.0.1:8877/`. `fetch_rates.py` writes `site/data/*.json` and `s
 
 ## GitHub Pages
 
-`.github/workflows/update-rates.yml` runs the fetch on weekdays (three UTC passes: 14:15, 17:45, and 22:20) and from **Run workflow**. It commits only the public files in `site/data`, then deploys the `site/` directory with `actions/upload-pages-artifact` and `actions/deploy-pages`.
+`.github/workflows/update-rates.yml` runs the fetch on weekdays (UTC passes at 14:15, 17:45, and 22:20) plus 18:00 UTC on Wednesday and Thursday, after the noon ET PMMS release. Wednesday covers a week when a Thursday US holiday moves that release. It also runs from **Run workflow**. It commits only the public files in `site/data`, then deploys the `site/` directory with `actions/upload-pages-artifact` and `actions/deploy-pages`.
 
 The workflow does not enable Pages and does not create secrets.
 

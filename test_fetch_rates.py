@@ -113,8 +113,43 @@ class ParserTests(unittest.TestCase):
         raised = "decided to raise the target range for the federal funds rate to 4-1/2 to 4-3/4 percent"
         low, high, _quote = fr.parse_target_range(raised)
         self.assertEqual(fr.format_range(low, high), "4.50\u20134.75")
+        # December 9, 2026 statement. The size of the move sits between "rate" and "to".
+        decided = (
+            "The Committee decided to raise the target range for the federal funds rate "
+            "by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
+        )
+        low, high, quote = fr.parse_target_range(fr.html_to_text(f"<p>{decided}</p>"))
+        self.assertEqual(fr.format_range(low, high), "4.00\u20134.25")
+        self.assertIn("4 to 4-1/4 percent", quote)
+        comma = (
+            "decided to raise the target range for the federal funds rate "
+            "by 1/2 percentage point, to 4-1/4 to 4-1/2 percent"
+        )
+        low, high, _quote = fr.parse_target_range(comma)
+        self.assertEqual(fr.format_range(low, high), "4.25\u20134.50")
         with self.assertRaises(fr.SourceError):
             fr.parse_target_range("preferred to raise the target range for the federal funds rate by 1/4 percentage point")
+
+    def test_unreadable_current_decision_is_not_replaced_by_an_older_meeting(self) -> None:
+        december = (
+            "The Committee decided to raise the target range for the federal funds rate "
+            "by 1/4 percentage point to 4 to 4-1/4 percent."
+        )
+        october = (
+            "The Committee decided to maintain the target range for the federal funds rate "
+            "at 3-3/4 to 4 percent."
+        )
+        goals = "The Committee reaffirmed its Statement on Longer-Run Goals and Monetary Policy Strategy."
+        ymd, low, high, _quote = fr.select_fomc_decision([("20261209", december), ("20261028", october)])
+        self.assertEqual(ymd, "20261209")
+        self.assertEqual(fr.format_range(low, high), "4.00\u20134.25")
+        self.assertIsNone(fr.statement_target(goals))
+        ymd, low, high, _quote = fr.select_fomc_decision([("20250822", goals), ("20261028", october)])
+        self.assertEqual(ymd, "20261028")
+        self.assertEqual(fr.format_range(low, high), "3.75\u20134.00")
+        broken = "decided to raise the target range for the federal funds rate by 1/4 percentage point at this meeting."
+        with self.assertRaises(fr.SourceError):
+            fr.select_fomc_decision([("20261209", broken), ("20261028", october)])
 
 
 class FreshnessTests(unittest.TestCase):
@@ -256,6 +291,8 @@ class PageAndWorkflowTests(unittest.TestCase):
         self.assertNotIn("secrets.", text)
         self.assertIn('cron: "15 14 * * 1-5"', text)
         self.assertIn('cron: "45 17 * * 1-5"', text)
+        self.assertIn('cron: "0 18 * * 4"', text)
+        self.assertIn('cron: "0 18 * * 3"', text)
         self.assertIn('cron: "20 22 * * 1-5"', text)
         self.assertIn("push:", text)
         self.assertIn("- main", text)

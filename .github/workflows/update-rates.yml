@@ -13,8 +13,13 @@ on:
     # UTC. GitHub may start a scheduled run late.
     # 14:15 UTC = 8:15am CST / 9:15am CDT
     - cron: "15 14 * * 1-5"
-    # 17:45 UTC = 11:45am CST / 12:45pm CDT, after the Thursday noon ET PMMS release
+    # 17:45 UTC = 11:45am CST / 12:45pm CDT.
+    # Noon ET is 17:00 UTC in EST and 16:00 UTC in EDT, so this is after the PMMS release.
     - cron: "45 17 * * 1-5"
+    # 18:00 UTC Thursday = 1:00pm EST / 2:00pm EDT, after the Thursday noon ET PMMS release.
+    - cron: "0 18 * * 4"
+    # 18:00 UTC Wednesday, when a Thursday US holiday moves that PMMS release to Wednesday.
+    - cron: "0 18 * * 3"
     # 22:20 UTC = 4:20pm CST / 5:20pm CDT, after the 4:15pm ET H.15 release
     - cron: "20 22 * * 1-5"
   workflow_dispatch:

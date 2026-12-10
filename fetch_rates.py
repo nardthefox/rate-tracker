@@ -132,8 +132,13 @@ SERIES_META: dict[str, dict[str, str]] = {
 
 SERIES_IDS = ("pmms30", "pmms15", "effr", "treasury10y", "fomc_target")
 _MISSING = {"", "ND", "N/A", "NA", "NULL", ".", "-", "—", "–"}
+# "at 3-3/4 to 4 percent" and "by 1/4 percentage point to 4 to 4-1/4 percent".
+# The "by … percentage point" clause is optional. A dissent that only says
+# "by 1/4 percentage point" still does not match, because the destination range is required.
 _RANGE_RE = re.compile(
-    r"target range for the federal funds rate (?:at|to)\s+"
+    r"target range for the federal funds rate\s+"
+    r"(?:by\s+(?:\d+(?:-\d+/\d+)?|\d+/\d+)\s+percentage\s+points?\s*,?\s+)?"
+    r"(?:at|to)\s+"
     r"(\d+(?:-\d+/\d+)?(?:\.\d+)?)\s+to\s+"
     r"(\d+(?:-\d+/\d+)?(?:\.\d+)?)\s+percent",
     re.I,
@@ -539,6 +544,30 @@ def parse_target_range(text: str) -> tuple[Decimal, Decimal, str]:
     return low, high, match.group(0)
 
 
+def statement_target(plain: str) -> tuple[Decimal, Decimal, str] | None:
+    """Decision range, or None when this page is not a rate decision.
+
+    A page that mentions a target range but does not parse raises. Callers must
+    not substitute an older meeting for that page.
+    """
+    if "target range for the federal funds rate" not in plain.lower():
+        return None
+    return parse_target_range(plain)
+
+
+def select_fomc_decision(pages: list[tuple[str, str]]) -> tuple[str, Decimal, Decimal, str]:
+    """Newest-first (ymd, plain text). The first page that sets a target range wins."""
+    last_error = "no statement checked"
+    for ymd, plain in pages:
+        parsed = statement_target(plain)
+        if parsed is None:
+            last_error = f"{ymd} is not a target-range decision"
+            continue
+        low, high, quote = parsed
+        return ymd, low, high, quote
+    raise SourceError(f"could not read a target range from an FOMC statement: {last_error}")
+
+
 def fetch_pmms(today: date | None = None) -> tuple[Any, Any]:
     today = today or today_chicago()
     body = http_get(ENDPOINTS["pmms"]["url"], RAW / "pmms_history.csv")
@@ -605,6 +634,9 @@ def fetch_fomc(today: date | None = None) -> dict[str, Any]:
     published = sorted(set(re.findall(r"/newsevents/pressreleases/monetary(\d{8})a\.htm", page)), reverse=True)
     if not published:
         raise SourceError("no FOMC statement links on the calendar")
+    # Newest first. Stop at the first page that mentions a target range so an
+    # unreadable current decision is not replaced by the previous meeting.
+    downloaded: list[tuple[str, str]] = []
     last_error = "no statement checked"
     checked = 0
     for ymd in published:
@@ -618,32 +650,40 @@ def fetch_fomc(today: date | None = None) -> dict[str, Any]:
         try:
             statement = http_get(url, RAW / f"fomc_{ymd}.html")
             plain = html_to_text(statement.decode("utf-8"))
-            low, high, quote = parse_target_range(plain)
-        except Exception as exc:  # noqa: BLE001 — try the next older statement
+        except Exception as exc:  # noqa: BLE001 — an older page can fail without hiding the latest
+            if checked == 1:
+                raise SourceError(f"could not read the latest FOMC statement {ymd}: {exc}") from exc
             last_error = str(exc)
             continue
-        return {
-            "series_id": "fomc_target",
-            "label": SERIES_META["fomc_target"]["label"],
-            "value": format_range(low, high),
-            "value_low": to_number(low),
-            "value_high": to_number(high),
-            "as_of": statement_day.isoformat(),
-            "prior_value": None,
-            "prior_as_of": None,
-            "change": None,
-            "retrieved_at": now_iso(),
-            "source_name": SERIES_META["fomc_target"]["source_name"],
-            "source_url": url,
-            "data_url": calendars,
-            "license_note": SERIES_META["fomc_target"]["license_note"],
-            "status": "ok",
-            "frequency": "meeting",
-            "unit": "percent_range",
-            "history": [],
-            "statement_quote": quote,
-        }
-    raise SourceError(f"could not read a target range from an FOMC statement: {last_error}")
+        downloaded.append((ymd, plain))
+        if "target range for the federal funds rate" in plain.lower():
+            break
+    if not downloaded:
+        raise SourceError(f"could not read a target range from an FOMC statement: {last_error}")
+    ymd, low, high, quote = select_fomc_decision(downloaded)
+    statement_day = datetime.strptime(ymd, "%Y%m%d").date()
+    url = f"https://www.federalreserve.gov/newsevents/pressreleases/monetary{ymd}a.htm"
+    return {
+        "series_id": "fomc_target",
+        "label": SERIES_META["fomc_target"]["label"],
+        "value": format_range(low, high),
+        "value_low": to_number(low),
+        "value_high": to_number(high),
+        "as_of": statement_day.isoformat(),
+        "prior_value": None,
+        "prior_as_of": None,
+        "change": None,
+        "retrieved_at": now_iso(),
+        "source_name": SERIES_META["fomc_target"]["source_name"],
+        "source_url": url,
+        "data_url": calendars,
+        "license_note": SERIES_META["fomc_target"]["license_note"],
+        "status": "ok",
+        "frequency": "meeting",
+        "unit": "percent_range",
+        "history": [],
+        "statement_quote": quote,
+    }
 
 
 def choose_previous(local: dict[str, Any] | None, remote: dict[str, Any] | None) -> dict[str, Any] | None:
