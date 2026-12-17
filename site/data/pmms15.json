@@ -1,12 +1,12 @@
 {
   "series_id": "pmms15",
   "label": "15-year fixed (PMMS)",
-  "value": 6.51,
-  "as_of": "2026-12-10",
-  "prior_value": 6.5,
-  "prior_as_of": "2026-12-03",
-  "change": 0.01,
-  "retrieved_at": "2026-12-16T20:33:19-06:00",
+  "value": 6.55,
+  "as_of": "2026-12-17",
+  "prior_value": 6.51,
+  "prior_as_of": "2026-12-10",
+  "change": 0.04,
+  "retrieved_at": "2026-12-17T13:00:16-06:00",
   "source_name": "Freddie Mac Primary Mortgage Market Survey®",
   "source_url": "https://www.freddiemac.com/pmms",
   "data_url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
@@ -15,10 +15,6 @@
   "frequency": "weekly",
   "unit": "percent",
   "history": [
-    {
-      "date": "2025-12-11",
-      "value": 5.54
-    },
     {
       "date": "2025-12-18",
       "value": 5.47
@@ -226,9 +222,13 @@
     {
       "date": "2026-12-10",
       "value": 6.51
+    },
+    {
+      "date": "2026-12-17",
+      "value": 6.55
     }
   ],
-  "age_days": 6,
+  "age_days": 0,
   "stale": false,
   "stale_threshold_days": 10,
   "freshness": "current"
