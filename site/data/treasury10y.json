@@ -6,7 +6,7 @@
   "prior_value": 5.03,
   "prior_as_of": "2026-12-23",
   "change": 0.01,
-  "retrieved_at": "2026-12-24T13:58:43-06:00",
+  "retrieved_at": "2026-12-24T16:12:29-06:00",
   "source_name": "U.S. Department of the Treasury",
   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
   "data_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve",
