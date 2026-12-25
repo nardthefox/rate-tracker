@@ -6,7 +6,7 @@
   "prior_value": 7.15,
   "prior_as_of": "2026-12-17",
   "change": 0.06,
-  "retrieved_at": "2026-12-25T13:50:04-06:00",
+  "retrieved_at": "2026-12-25T16:12:05-06:00",
   "source_name": "Freddie Mac Primary Mortgage Market Survey®",
   "source_url": "https://www.freddiemac.com/pmms",
   "data_url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
