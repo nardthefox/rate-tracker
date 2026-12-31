@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:50:12-06:00",
+  "generated_at": "2026-12-31T14:55:21-06:00",
   "timezone": "America/Chicago",
   "disclaimer": "National averages for information only. Not a rate quote, offer, or commitment to lend. Your rate depends on credit, down payment, property, and lender. Todd Renard is a real estate agent, not a mortgage lender or loan originator.",
   "brokerage": "Harbor Realty & Management Group",
@@ -7,12 +7,12 @@
     "pmms30": {
       "series_id": "pmms30",
       "label": "30-year fixed (PMMS)",
-      "value": 7.21,
-      "as_of": "2026-12-24",
-      "prior_value": 7.15,
-      "prior_as_of": "2026-12-17",
-      "change": 0.06,
-      "retrieved_at": "2026-12-30T20:50:11-06:00",
+      "value": 7.25,
+      "as_of": "2026-12-31",
+      "prior_value": 7.21,
+      "prior_as_of": "2026-12-24",
+      "change": 0.04,
+      "retrieved_at": "2026-12-31T14:55:20-06:00",
       "source_name": "Freddie Mac Primary Mortgage Market Survey®",
       "source_url": "https://www.freddiemac.com/pmms",
       "data_url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
@@ -228,9 +228,13 @@
         {
           "date": "2026-12-24",
           "value": 7.21
+        },
+        {
+          "date": "2026-12-31",
+          "value": 7.25
         }
       ],
-      "age_days": 6,
+      "age_days": 0,
       "stale": false,
       "stale_threshold_days": 10,
       "freshness": "current"
@@ -238,12 +242,12 @@
     "pmms15": {
       "series_id": "pmms15",
       "label": "15-year fixed (PMMS)",
-      "value": 6.59,
-      "as_of": "2026-12-24",
-      "prior_value": 6.55,
-      "prior_as_of": "2026-12-17",
+      "value": 6.63,
+      "as_of": "2026-12-31",
+      "prior_value": 6.59,
+      "prior_as_of": "2026-12-24",
       "change": 0.04,
-      "retrieved_at": "2026-12-30T20:50:11-06:00",
+      "retrieved_at": "2026-12-31T14:55:20-06:00",
       "source_name": "Freddie Mac Primary Mortgage Market Survey®",
       "source_url": "https://www.freddiemac.com/pmms",
       "data_url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
@@ -459,9 +463,13 @@
         {
           "date": "2026-12-24",
           "value": 6.59
+        },
+        {
+          "date": "2026-12-31",
+          "value": 6.63
         }
       ],
-      "age_days": 6,
+      "age_days": 0,
       "stale": false,
       "stale_threshold_days": 10,
       "freshness": "current"
@@ -474,7 +482,7 @@
       "prior_value": 4.14,
       "prior_as_of": "2026-12-28",
       "change": 0.0,
-      "retrieved_at": "2026-12-30T20:50:12-06:00",
+      "retrieved_at": "2026-12-31T14:55:20-06:00",
       "source_name": "Board of Governors of the Federal Reserve System, H.15",
       "source_url": "https://www.federalreserve.gov/releases/h15/",
       "data_url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=646250c87b1afd04cc6774796fc0cec8&lastobs=280&filetype=csv&label=include&layout=seriescolumn&type=package",
@@ -1496,7 +1504,7 @@
           "value": 4.14
         }
       ],
-      "age_days": 1,
+      "age_days": 2,
       "stale": false,
       "stale_threshold_days": 5,
       "freshness": "current"
@@ -1504,12 +1512,12 @@
     "treasury10y": {
       "series_id": "treasury10y",
       "label": "10-year Treasury par yield",
-      "value": 5.06,
-      "as_of": "2026-12-30",
-      "prior_value": 5.07,
-      "prior_as_of": "2026-12-29",
-      "change": -0.01,
-      "retrieved_at": "2026-12-30T20:50:12-06:00",
+      "value": 5.21,
+      "as_of": "2026-12-31",
+      "prior_value": 5.06,
+      "prior_as_of": "2026-12-30",
+      "change": 0.15,
+      "retrieved_at": "2026-12-31T14:55:20-06:00",
       "source_name": "U.S. Department of the Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "data_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve",
@@ -2529,6 +2537,10 @@
         {
           "date": "2026-12-30",
           "value": 5.06
+        },
+        {
+          "date": "2026-12-31",
+          "value": 5.21
         }
       ],
       "age_days": 0,
@@ -2546,7 +2558,7 @@
       "prior_value": null,
       "prior_as_of": null,
       "change": null,
-      "retrieved_at": "2026-12-30T20:50:12-06:00",
+      "retrieved_at": "2026-12-31T14:55:21-06:00",
       "source_name": "Board of Governors of the Federal Reserve System, FOMC statement",
       "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "data_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
@@ -2556,7 +2568,7 @@
       "unit": "percent_range",
       "history": [],
       "statement_quote": "target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent",
-      "age_days": 21,
+      "age_days": 22,
       "stale": false,
       "stale_threshold_days": 60,
       "freshness": "current"

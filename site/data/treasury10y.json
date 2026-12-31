@@ -1,12 +1,12 @@
 {
   "series_id": "treasury10y",
   "label": "10-year Treasury par yield",
-  "value": 5.06,
-  "as_of": "2026-12-30",
-  "prior_value": 5.07,
-  "prior_as_of": "2026-12-29",
-  "change": -0.01,
-  "retrieved_at": "2026-12-30T20:50:12-06:00",
+  "value": 5.21,
+  "as_of": "2026-12-31",
+  "prior_value": 5.06,
+  "prior_as_of": "2026-12-30",
+  "change": 0.15,
+  "retrieved_at": "2026-12-31T14:55:20-06:00",
   "source_name": "U.S. Department of the Treasury",
   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
   "data_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&type=daily_treasury_yield_curve",
@@ -1026,6 +1026,10 @@
     {
       "date": "2026-12-30",
       "value": 5.06
+    },
+    {
+      "date": "2026-12-31",
+      "value": 5.21
     }
   ],
   "age_days": 0,
