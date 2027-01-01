@@ -51,6 +51,10 @@ Embed:
 
 The page is built for a desktop width and for 390px.
 
+## Uptime check
+
+`.github/workflows/uptime-check.yml` checks three live URLs about every 6 hours, and from **Run workflow**. It uses plain HTTPS requests, retries each check twice after a short delay, and needs no secrets. The rate feed must return HTTP 200, valid JSON, and a `generated_at` stamp no older than 4 days. That window covers weekends, late GitHub schedules, and weekday holidays; weekly PMMS `as_of` dates are left alone because they normally sit still between Thursday releases. The Rental Calculator must return HTTP 200 and still contain its title and brokerage name. The Cloudflare Worker is up on any non-5xx GET, including the intentional 405. If a check still fails, the job fails and writes a plain-English summary. That failed scheduled run is what sends GitHub's standard workflow-failure email.
+
 ## Known limit
 
 The H.15 release page says the Data Download Program's package builder is being retired. The CSV URL above still returns series `RIFSPFF_N.B`. If that URL stops answering, the effective funds rate stays on its last good value and as-of date. This project does not switch that series to FRED.
