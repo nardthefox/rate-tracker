@@ -1,0 +1,28 @@
+name: Uptime check
+
+# Free scheduled check of Todd Renard's live tools.
+# A failed run is what sends GitHub's standard workflow-failure email.
+# No secrets, no third-party monitors, and no other notification channels.
+on:
+  schedule:
+    # About every 6 hours. Minute 17 avoids the top-of-hour queue.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rate-tracker-uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check live tools
+        run: python3 .github/scripts/check_uptime.py
